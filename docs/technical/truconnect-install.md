@@ -52,7 +52,8 @@ configuration into `%APPDATA%/TruConnect`.
 
 5. **Auto-weight** — configure the stable-window and capture-threshold rules.
    These determine when a live reading is considered "settled" enough to
-   auto-submit.
+   auto-submit. Enable Auto-Weigh here for TruConnect to post a preliminary record
+   for enforcement weighings started in TruLoad, before the operator's final submit.
    ![Auto-weight config](../media/truconnect/auto-weight-config.png)
 
 6. **Threshold** — tune the minimum weight that will trigger capture, the

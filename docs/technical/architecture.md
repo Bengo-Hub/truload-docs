@@ -121,6 +121,9 @@ Pluggable adapter model:
 3. TruConnect streams live weight to the browser, which posts the capture to the backend
    (connected site) — or, at a frontend-less site, TruConnect posts `autoweigh`/`complete`
    straight to the backend itself, queuing locally first so a capture survives an outage.
+   At a connected site with auto-weigh enabled and the backend reachable, TruConnect also
+   posts a preliminary `auto` record for enforcement weighings, and the operator's final
+   submit in the browser changes it to `captured`.
 4. Compliance engine computes axle-group aggregation, tolerance, and the
    overload decision.
 5. Case register, yard entry, and prosecution records auto-create where
