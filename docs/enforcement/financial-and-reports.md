@@ -48,7 +48,27 @@ Typical start-of-shift checks from the dashboard:
 3. Check pending invoices; chase any with a payment retry flag before they
    time out the Pesaflow session.
 4. Scan the weighing-hourly chart for any period with zero captures on a
-   live lane — that usually means a scale-feed outage.
+   live lane; that usually means a scale-feed outage.
+
+### Gross and axle overloads
+
+Every weighing records what was overloaded, decided once when the weight is taken:
+
+| Overload type | Meaning |
+|---|---|
+| Gross | The gross vehicle weight (GVW) is over its limit after tolerance |
+| Axle | An axle group is over its limit after tolerance (beyond the operational allowance) while GVW is within its limit |
+| Gross and axle | Both |
+| None | Nothing over. An axle group over only within the operational allowance stays None |
+
+How the figures are shown depends on the organisation's **overload reporting mode** (Settings, Prosecution):
+
+- **Gross** (default where only the Traffic Act is enforced, for example KURA): the headline "Overloaded" figure counts gross overloads, which is what the Traffic Act charges. Axle overloads with GVW within its limit are shown as a separate, smaller figure.
+- **Split** (default where the EAC Act is enforced, for example KeNHA): gross only, axle only, both, and the average axle overload are shown side by side.
+
+The tickets list, dashboard, compliance trend, station performance and every weighing report use the same definition, so their counts agree. Tickets and reports can be filtered by overload type (any, gross, axle, axle only, gross and axle).
+
+The weighing screen applies the same rules before **Take Weight**: the Act's tolerances, the operational allowance and the same overall decision as the saved ticket. A vehicle with GVW within tolerance but one axle group over shows **Axle Overload (GVW within tolerance)**, not Overload.
 
 ## Reporting flow
 
@@ -60,6 +80,8 @@ Typical start-of-shift checks from the dashboard:
 4. Validate the totals against the dashboard and the receipts page for the
    same period.
 5. Export in PDF for sign-off or CSV for finance reconciliation.
+
+Weighing reports count "Overloaded" as gross (GVW) overloads and add an **Axle Overloads** column. The Axle Load Data Analysis report keeps KURA's template exactly (gross only); in split mode it adds axle overload columns after the template columns. Its status column is decided on gross weight: over the effective limit is "Overloaded and charged", over the legal limit but within tolerance is "Within Permissible Tolerance". Daily rows are East Africa Time calendar days.
 
 ![Reporting page](../media/reports/report-page.png)
 

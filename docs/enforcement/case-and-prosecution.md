@@ -51,6 +51,30 @@
 
 ![Prosecution page](../media/prosecution/prosecution-page.png)
 ![Prosecution invoicing](../media/prosecution/prosecution-invoicing.png)
+
+## Out of court settlement (station level)
+
+When a case is settled at the station instead of going to court, the driver or the owner signs an out of court settlement and the enforcement officer confirms it. This follows the KURA form "Out of court settlement, Driver / Owner" (Traffic Act Cap 403: section 56(1) for the driver, section 55(2) for the owner, both read with section 58(1) and Rule 41(2)).
+
+1. On the case, open the **Prosecution** tab and choose **Out of court settlement**.
+2. Pick the **Driver** or **Owner** tab. The form is filled from the case: name, ID or passport, gender, nationality, address, transporter, ticket, vehicle, axles, GVW, legal limit, tolerance, overload, conviction and the fine for that party. Fill anything missing. Missing details are saved back to the driver or owner record; details already on record are never overwritten here.
+3. **Party signature.** The party ticks both statements (fine payment, education and awareness) and signs on the pad. If they signed before, their saved signature is shown and can be reused.
+4. **Officer confirmation.** The officer signs, or reuses the signature saved on their profile. Confirming numbers the document (prefix `OCS`, set under document numbering).
+5. **Preview or download** the PDF. It carries both signatures and the Rule 41(2) fine schedule from the fee table.
+
+A paper form signed by hand can be uploaded instead (PDF, JPG or PNG, up to 10 MB). The upload confirms the settlement.
+
+**Saved signatures.** Each driver, owner and officer has at most one saved signature. It can be reused, replaced, or deleted permanently. Deleting it does not change settlements already signed, because each settlement keeps its own copy. Officers manage theirs under **Profile, My signature**.
+
+**Invoice rule.** When **Require signed settlement before invoice** is on (Settings, Prosecution), the invoice can only be generated after at least one settlement on the case (driver or owner) is confirmed. It is on by default where the Traffic Act is enforced and off for EAC enforcement, and each organisation can change it. A confirmed settlement that was not paid can be voided with a reason; a paid one cannot.
+
+| Permission | Allows |
+|---|---|
+| `prosecution.settlement.create` | Fill the form and capture the party's signature |
+| `prosecution.settlement.confirm` | Confirm as officer, upload a signed copy, void |
+| `signature.manage` | Replace or delete a driver's or owner's saved signature |
+
+The offence wording for each party can be changed per organisation under Settings, Prosecution; leaving it empty restores the standard wording.
 ![Settle invoice](../media/prosecution/prosecution-invoicing-settle-invpoice.png)
 ![eCitizen payment flow](../media/prosecution/prosecution-invoicing-ecitizen-payment.png)
 
@@ -76,7 +100,9 @@ The prosecution DTO exposes both values:
 
 ### Repeat offenders
 
-A vehicle with a prior conviction within 12 months is treated as a second offence. TruLoad selects `convictionNumber = 2` from the fee schedule, which encodes the increased rate (typically 2× the first-offence band under Cap 403). No additional multiplier is applied on top of the band — the fee schedule is the single source of truth.
+A vehicle with a prior conviction within 12 months is treated as a second offence. TruLoad selects `convictionNumber = 2` from the fee schedule, which encodes the increased rate (typically 2× the first-offence band under Cap 403). No additional multiplier is applied on top of the band; the fee schedule is the single source of truth.
+
+An organisation can also count the person, not only the vehicle (Settings, Prosecution, repeat offender basis **Vehicle or party**). The driver or owner then counts as a repeat offender when they paid a case in the last 12 months, even in another vehicle. The default stays **Vehicle**.
 
 ### Practical example
 
