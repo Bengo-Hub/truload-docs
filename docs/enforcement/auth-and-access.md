@@ -40,6 +40,10 @@ A user can work at more than one station without switching accounts.
 
 Use the station switcher in the top bar to pick the station you are working at. Weighing, tickets and the other station screens then follow that station, and new weighings are recorded there. Your primary station and your HQ access do not change when you switch. HQ users pick a station before weighing, since "all stations" is for reports only.
 
+The switcher opens a list you can search by station name, code, type or location. Your primary station sits at the top, followed by the other stations you can work at. On a phone it opens from the bottom of the screen.
+
+The station you pick on the sign-in page becomes your working station for that session. It does not change your primary station. To move to another station during a shift, use the switcher; signing in again is not needed.
+
 ## Password and session handling
 
 1. Use strong passwords and avoid shared credentials.
