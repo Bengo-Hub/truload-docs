@@ -66,6 +66,10 @@ A paper form signed by hand can be uploaded instead (PDF, JPG or PNG, up to 10 M
 
 **Saved signatures.** Each driver, owner and officer has at most one saved signature. It can be reused, replaced, or deleted permanently. Deleting it does not change settlements already signed, because each settlement keeps its own copy. Officers manage theirs under **Profile, My signature**.
 
+**When the owner is not at the station.** The owner usually is not present, so the driver's settlement is enough: once the driver's settlement is confirmed the invoice can be generated. The owner tab stays optional; the owner can sign later at a station or send a signed paper copy, which is uploaded on the owner tab.
+
+**When the driver is the owner.** Tick **The driver is also the vehicle owner** on the driver tab. One settlement then covers both offences: the document carries the driver and owner offence wording and is signed as "Driver and owner", and the owner tab shows that no separate owner settlement is needed.
+
 **Invoice rule.** When **Require signed settlement before invoice** is on (Settings, Prosecution), the invoice can only be generated after at least one settlement on the case (driver or owner) is confirmed. It is on by default where the Traffic Act is enforced and off for EAC enforcement, and each organisation can change it. A confirmed settlement that was not paid can be voided with a reason; a paid one cannot.
 
 | Permission | Allows |

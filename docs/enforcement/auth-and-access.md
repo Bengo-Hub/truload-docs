@@ -30,6 +30,16 @@
 - Cross-tenant data access is blocked by organization/station scoping.
 - Platform-level setup pages are restricted to authorized admin roles.
 
+## Working at more than one station
+
+A user can work at more than one station without switching accounts.
+
+- **Primary station.** Every user has one primary station, set on the user record.
+- **Additional stations.** An administrator can give a user extra stations under User Management (Additional stations). The user can then work at any of them.
+- **HQ users.** A user whose primary station is the HQ station, a Superuser or a System Admin can work at any station of the organisation.
+
+Use the station switcher in the top bar to pick the station you are working at. Weighing, tickets and the other station screens then follow that station, and new weighings are recorded there. Your primary station and your HQ access do not change when you switch. HQ users pick a station before weighing, since "all stations" is for reports only.
+
 ## Password and session handling
 
 1. Use strong passwords and avoid shared credentials.
