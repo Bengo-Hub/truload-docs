@@ -70,6 +70,25 @@ The tickets list, dashboard, compliance trend, station performance and every wei
 
 The weighing screen applies the same rules before **Take Weight**: the Act's tolerances, the operational allowance and the same overall decision as the saved ticket. A vehicle with GVW within tolerance but one axle group over shows **Axle Overload (GVW within tolerance)**, not Overload.
 
+### Compliance rate
+
+The compliance rate is the share of weighings that are compliant, and what counts as compliant depends on the basis:
+
+| Basis | Compliant means |
+|---|---|
+| GVW | GVW within its limit. Axle overloads with GVW within its limit count as compliant |
+| GVW and axle | Neither a GVW nor an axle group overload |
+| Axle | No axle group over its limit beyond the allowance |
+| Legal only | Only weighings marked Legal; every warning counts against the rate |
+
+GVW is the default where only the Traffic Act is enforced (KURA). GVW and axle is the default where the EAC Act is enforced (KeNHA). On the tickets page the Compliance Rate card has a switch for the basis, and the dashboard shows the basis beside the rate. When generating a weighing report, **Compliance rate basis** picks the basis; the report prints it next to its rate.
+
+For example, 33 weighings with 7 legal, 5 GVW overloads and 21 axle overloads within GVW give 85% on GVW, 36% on axle, and 21% on GVW and axle or legal only.
+
+### Officer signatures on documents
+
+Weight tickets, invoices, receipts, charge sheets, prohibition orders and load correction memos carry the responsible officer's saved signature on the signature line: the weighing officer, the prosecution officer (or the weighing officer for commercial invoices), and the receiving cashier. An officer without a saved signature is asked once after sign-in; it can be replaced or deleted on the profile page, and documents then print the new one.
+
 ## Reporting flow
 
 1. Open `Reporting`.

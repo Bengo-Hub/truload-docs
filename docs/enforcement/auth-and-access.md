@@ -51,6 +51,10 @@ The station you pick on the sign-in page becomes your working station for that s
 3. Always log out at end of shift on shared workstations.
 4. Re-login when role/station assignments were recently changed.
 
+## Audit log retention
+
+Audit entries stay in the system for the organisation's retention period, set under Setup, Security, Audit (default 365 days; 0 keeps them forever). Each night, entries older than that are saved as a compressed CSV archive in private storage, administrators with audit log access get an email with a link, and the entries are then removed. Archives are listed on the same page for download. Database backups are separate and are kept for the backup retention period.
+
 ## API access
 
 Integrators obtain a token against the same `auth/login` endpoint the
