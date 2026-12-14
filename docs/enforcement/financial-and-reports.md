@@ -89,6 +89,8 @@ For example, 33 weighings with 7 legal, 5 GVW overloads and 21 axle overloads wi
 
 Weight tickets, invoices, receipts, charge sheets, prohibition orders and load correction memos carry the responsible officer's saved signature on the signature line: the weighing officer, the prosecution officer (or the weighing officer for commercial invoices), and the receiving cashier. An officer without a saved signature is asked once after sign-in; it can be replaced or deleted on the profile page, and documents then print the new one.
 
+Officers who sign in through Codevertex SSO have one signature for every Codevertex system. A signature saved in TruLoad also appears on approvals in the ERP, Treasury, Inventory and Projects, and one saved there prints on TruLoad documents, within five minutes of a change. Accounts that sign in with a TruLoad password (KURA local accounts) keep their signature in TruLoad only, as do drivers and vehicle owners. The link to the SSO account is recorded the next time the officer signs in through SSO.
+
 ## Reporting flow
 
 1. Open `Reporting`.
